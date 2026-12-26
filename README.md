@@ -40,8 +40,10 @@ flowchart LR
 
     AsIs -.->|"Modernize"| ToBe
 
+---
 
 ## 2. OAuth 2.0 + PKCE Sequence Diagram
+```mermaid
 
 sequenceDiagram
     autonumber
