@@ -91,3 +91,22 @@ sequenceDiagram
 | **Validation Error** | User submits empty field, malformed email, or incomplete/invalid MFA code. | Red border on invalid field, inline error message directly below input, shake/highlight omitted for reduced-motion preference. | Client-side validation OR `400 Bad Request` / `401 Unauthorized`. | Error linked via `aria-invalid="true"` and `aria-describedby="error-id"`; announced with `aria-live="polite"`; icon + text (not color alone). |
 | **MFA Challenge** | IdP requires step-up authentication (TOTP, SMS, or WebAuthn passkey). | Centered modal/drawer overlay dims background; displays 6-digit OTP input, "Resend code" timer, and "Verify" button. | `200 OK` from IdP with `mfa_required: true` and `challenge_id`. | Strict keyboard **focus trap** inside modal (`Escape` or Cancel returns focus to trigger); `role="dialog"`, `aria-modal="true"`, `aria-labelledby`. |
 | **500 Server Fallback** | IdP unreachable, JWKS/token exchange fails, or API gateway times out. | Friendly, non-technical error banner with correlation/reference ID, "Try Again" button, and self-service status/support link. | `500 Internal Server Error`, `502`, `503`, or network timeout. | Error alert uses `role="alert"` for immediate screen-reader announcement; reference ID is selectable plain text; high-contrast CTA. |
+
+
+### Jira Artifacts & Delivery Evidence
+
+#### 1. Product Backlog Board (Epic & UI/API Stories)
+![Jira Backlog Board](./jira-artifacts/backlog-board.png)
+*Full Scrum backlog view showing the parent Epic (`Modernize Participant Authentication`) linked to all 7 child Stories split across front-end (`ui`) and back-end (`api`) layers, structured for sprint planning and delivery tracking.*
+
+---
+
+#### 2. Story Detail Card — UI Layer (`Accessible MFA Challenge Modal`)
+![Story Detail Card: Accessible MFA Challenge Modal](./jira-artifacts/story-ui-mfa-modal.png)
+*Detailed Jira card illustrating user-story format (`As a / I want / So that`), WCAG 2.1 AA accessibility requirements (keyboard focus trap, `aria-modal="true"`, `aria-live="polite"`), and testable BDD (`Given / When / Then`) acceptance criteria for the React MFA modal.*
+
+---
+
+#### 3. Story Detail Card — API Layer (`Stateless JWT Validation Filter in Spring Boot`)
+![Story Detail Card: Stateless JWT Validation Filter in Spring Boot](./jira-artifacts/story-api-jwt-validation.png)
+*Detailed Jira card capturing back-end security specifications for Spring Security OAuth2 Resource Server validation against cached JWKS endpoints, covering signature, issuer, audience, expiration, scope checks, and standardized `401`/`403` error responses.*
