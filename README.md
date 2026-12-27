@@ -74,3 +74,20 @@ sequenceDiagram
     DB-->>API: Account Data
     API-->>GW: 200 OK (JSON Payload)
     GW-->>SPA: 200 OK (Render Dashboard)
+
+```
+## 3. React UI Wireframe & Component State Matrix
+
+## React UI Wireframe Matrix
+!wireframes/login-mfa-wireframe.jpeg
+
+## React UI Component State Matrix
+
+| State Name | Trigger Condition | UI Display Behavior | API Response Trigger | Accessibility (WCAG 2.1 AA) Note |
+| :--- | :--- | :--- | :--- | :--- |
+| **Loading** | Initial auth redirect, PKCE token exchange, or MFA verification request is in flight. | Primary button disables and shows spinner; inputs become `readOnly`; subtle status text displays "Verifying securely...". | Pending Promise (`POST /token` or `POST /mfa/verify`). | Button uses `aria-busy="true"` and `aria-disabled="true"`; status announced via `role="status"` / `aria-live="polite"`. |
+| **Empty** | Initial render of login or MFA input view before user interaction. | Clean inputs with visible persistent `<label>` elements, placeholder hints, and primary CTA enabled or awaiting valid format. | None (client-side initial state). | Minimum 4.5:1 text contrast on labels and borders (3:1 for UI components); logical tab order from email/SSO button to help link. |
+| **Populated** | User enters valid email/username or 6-digit MFA code prior to submission. | Clear input text, subtle focus ring on active field, primary CTA visually active. | None (local controlled state). | Visible focus indicator (`outline: 2px solid` with ≥ 3:1 contrast against background); no color-only cues. |
+| **Validation Error** | User submits empty field, malformed email, or incomplete/invalid MFA code. | Red border on invalid field, inline error message directly below input, shake/highlight omitted for reduced-motion preference. | Client-side validation OR `400 Bad Request` / `401 Unauthorized`. | Error linked via `aria-invalid="true"` and `aria-describedby="error-id"`; announced with `aria-live="polite"`; icon + text (not color alone). |
+| **MFA Challenge** | IdP requires step-up authentication (TOTP, SMS, or WebAuthn passkey). | Centered modal/drawer overlay dims background; displays 6-digit OTP input, "Resend code" timer, and "Verify" button. | `200 OK` from IdP with `mfa_required: true` and `challenge_id`. | Strict keyboard **focus trap** inside modal (`Escape` or Cancel returns focus to trigger); `role="dialog"`, `aria-modal="true"`, `aria-labelledby`. |
+| **500 Server Fallback** | IdP unreachable, JWKS/token exchange fails, or API gateway times out. | Friendly, non-technical error banner with correlation/reference ID, "Try Again" button, and self-service status/support link. | `500 Internal Server Error`, `502`, `503`, or network timeout. | Error alert uses `role="alert"` for immediate screen-reader announcement; reference ID is selectable plain text; high-contrast CTA. |
