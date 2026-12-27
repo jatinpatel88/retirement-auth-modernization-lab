@@ -79,7 +79,7 @@ sequenceDiagram
 ## 3. React UI Wireframe & Component State Matrix
 
 ## React UI Wireframe Matrix
-!wireframes/login-mfa-wireframe.jpeg
+![Login MFA wireframe](wireframes/login-mfa-wireframe.jpeg)
 
 ## React UI Component State Matrix
 
