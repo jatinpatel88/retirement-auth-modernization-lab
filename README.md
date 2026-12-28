@@ -1,6 +1,5 @@
-# retirement-auth-modernization-lab
-Goal: Showcase IAM background alongside full-stack front-end (React) specification and Agile story-writing skills.
 # Retirement Auth Modernization Lab
+Goal: Showcase IAM background alongside full-stack front-end (React) specification and Agile story-writing skills.
 
 ## Problem Statement & Scope
 Legacy retirement participant portals often rely on static passwords, server-side session cookies, and manual helpdesk password-reset workflows. This creates three primary risks:
@@ -78,7 +77,7 @@ sequenceDiagram
 ```
 ## 3. React UI Wireframe & Component State Matrix
 
-## React UI Wireframe Matrix
+## React UI Wireframe
 ![Login MFA wireframe](wireframes/login-mfa-wireframe.jpeg)
 
 ## React UI Component State Matrix
